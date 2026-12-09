@@ -1,0 +1,16 @@
+{
+  "experiment_name": "gpt6lunalow_aaai27_streamllm_all8_3runs",
+  "base_config_path": "streamllm_baseline/configs/gpt_6_luna.json",
+  "num_runs": 3,
+  "max_parallel": 8,
+  "problem_dirs": [
+    "data/csplib-prob001-car-sequencing",
+    "data/csplib-prob008-vessel-loading",
+    "data/csplib-prob010-social-golfers",
+    "data/csplib-prob028-balanced-incomplete-block-design",
+    "data/csplib-prob030-balanced-academic-curriculum-problem",
+    "data/csplib-prob036-fixed-length-error-correction-codes",
+    "data/csplib-prob045-covering-array",
+    "data/csplib-prob115-tail-assignment"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "experiment_name": "dsv4flash_aaai27_id_100it_all10",
+  "provider": "deepseek",
+  "model": "deepseek-v4-flash",
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "backup_api_key_envs": [
+    "DEEPSEEK_API_KEY_BACKUP"
+  ],
+  "solver_name": "ortools",
+  "num_runs": 3,
+  "max_iterations": 100,
+  "max_parallel": 16,
+  "problem_dirs": [
+    "data/csplib-prob001-car-sequencing",
+    "data/csplib-prob008-vessel-loading",
+    "data/csplib-prob010-social-golfers",
+    "data/csplib-prob028-balanced-incomplete-block-design",
+    "data/csplib-prob030-balanced-academic-curriculum-problem",
+    "data/csplib-prob036-fixed-length-error-correction-codes",
+    "data/csplib-prob045-covering-array",
+    "data/csplib-prob115-tail-assignment"
+  ],
+  "strategies": [
+    "sampling",
+    "walk",
+    "elitist",
+    "top5",
+    "walk+elitist",
+    "full_history",
+    "pdr",
+    "pdr_warmstart",
+    "eoh",
+    "eoh_feedback"
+  ],
+  "selection": {
+    "split_manifest_path": "reformulation/instance_splits/aaai27_runtime_stratified_seed42.json",
+    "split_strategy": "stratified_runtime",
+    "min_baseline_time_s": 1.0,
+    "max_baseline_time_s": 300.0,
+    "bin_count": 8,
+    "seed": 42,
+    "train_per_bin": 1,
+    "val_per_bin": 1,
+    "test_per_bin": 2
+  },
+  "evaluation": {
+    "iteration_timeout_multiplier": 1.5,
+    "iteration_timeout_cap_s": 900,
+    "per_instance_timeout_s": 300,
+    "par_timeout_multiplier": 2,
+    "semantic_check_timeout_s": 60,
+    "seed": 42,
+    "adaptive_capping": false
+  },
+  "llm": {
+    "context_window_tokens": 1000000,
+    "max_output_tokens": 64000,
+    "output_token_safety_margin": 2048,
+    "max_output_token_fraction": 1.0,
+    "request_timeout_s": 1800.0,
+    "reasoning_effort": "high"
+  },
+  "smoke": {
+    "problem_dirs": [
+      "data/csplib-prob001-car-sequencing"
+    ],
+    "strategies": "all",
+    "max_iterations": 3,
+    "num_runs": 1
+  }
+}

@@ -1,0 +1,20 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.pytest_cache/
+.idea/
+.vscode/
+
+# instance files, built by data/prepare_instances.py or data/measure_pool.py
+data/*/cpmpy_instances_*.json
+
+# written by the experiment launchers
+reformulation/logs/
+reformulation/matrix_configs/
+streamllm_baseline/matrix_configs/
+streamllm_baseline/launcher_logs/
+
+# written by the analysis scripts
+analysis/out/

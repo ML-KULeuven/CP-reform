@@ -1,0 +1,53 @@
+{
+  "problem": {
+    "solver_name": "ortools",
+    "max_iterations": 20
+  },
+  "llm": {
+    "provider": "deepseek",
+    "model": "deepseek-v4-flash",
+    "api_key_env": "DEEPSEEK_API_KEY",
+    "backup_api_key_envs": [
+      "DEEPSEEK_API_KEY_BACKUP"
+    ],
+    "input_cost_per_million": 0.14,
+    "cached_input_cost_per_million": 0.0028,
+    "output_cost_per_million": 0.28,
+    "max_output_tokens": 64000,
+    "context_window_tokens": 1000000,
+    "output_token_safety_margin": 2048,
+    "reasoning_enabled": true,
+    "reasoning_effort": "high",
+    "request_timeout_s": 1800.0
+  },
+  "selection": {
+    "split_manifest_path": "reformulation/instance_splits/aaai27_runtime_stratified_seed42.json",
+    "split_strategy": "stratified_runtime",
+    "min_baseline_time_s": 1.0,
+    "max_baseline_time_s": 300.0,
+    "bin_count": 8,
+    "seed": 42,
+    "train_per_bin": 1,
+    "val_per_bin": 1,
+    "test_per_bin": 2
+  },
+  "evaluation": {
+    "per_instance_timeout_s": 300,
+    "semantic_check_timeout_s": 60,
+    "seed": 42,
+    "adaptive_capping": false
+  },
+  "context": {
+    "retention_strategy": "sampling"
+  },
+  "logging": {
+    "root_dir": "reformulation/logs",
+    "keep_tmp_candidate_modules": false
+  },
+  "streamllm": {
+    "call_count": 20,
+    "candidates_per_call": 5,
+    "portfolio_size": 3,
+    "feedback_calls_per_cycle": 2
+  }
+}
